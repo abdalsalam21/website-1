@@ -59,7 +59,7 @@ if(L==='mobile'){
 }
 if(L==='variants'){
   const imgs=(q.get('imgs')||'').split(','), names=(q.get('names')||'').split(','), hex=(q.get('hex')||'').split(',');
-  const w=272,g=24,H=520,x0=(1600-(imgs.length*w+(imgs.length-1)*g))/2;
+  const w=+(q.get('w')||272),g=24,H=+(q.get('h')||520),x0=(1600-(imgs.length*w+(imgs.length-1)*g))/2;
   st.innerHTML=head(q.get('vt')||'Colour variants')+
   `<h2 class="serif" style="position:absolute;left:80px;top:100px;margin:0;font-size:48px">${q.get('vh')||''}</h2>`+
   imgs.map((im,i)=>`<div class="tile" style="left:${x0+i*(w+g)}px;top:210px;width:${w}px;height:${H}px"><img src="${d}/${im}"></div>
