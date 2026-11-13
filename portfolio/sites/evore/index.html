@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉVORE — Главная</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero h1{margin:24px 0;font-size:88px;line-height:1.02;letter-spacing:-.01em}
+.hero p.lead{margin:0 0 32px;font-size:17px;line-height:1.7;color:#5F5A54;max-width:460px}
+.hero .ph{aspect-ratio:4/5}
+.hero .info{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+.hero .info .sw{width:24px;height:24px}
+.marq{border-top:1px solid #DAD5CE;border-bottom:1px solid #DAD5CE;padding:18px 0;overflow:hidden;white-space:nowrap;font-family:'Playfair Display',serif;font-style:italic;font-size:28px}
+.marq span{margin-right:48px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cats .ph{aspect-ratio:3/4}
+.cats .lab{display:flex;flex-direction:column;gap:4px;padding:14px 4px 0}
+.offer{display:grid;grid-template-columns:1fr 1fr;background:#141414;color:#F5F3EF;margin-top:96px}
+.offer .txt{padding:80px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.offer h2{margin:0;font-size:58px;line-height:1.08}
+.offer .ph{aspect-ratio:1/1;background:#2A2826}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;border-top:1px solid #DAD5CE;padding-top:48px}
+.vals p{margin:0;font-size:15px;line-height:1.7;color:#5F5A54}
+.news{background:#EBE7E1;text-align:center;padding:96px 24px}
+.news form{display:flex;gap:10px;max-width:520px;margin:24px auto 0}
+.news input{flex:1;min-height:50px;border:1px solid #141414;background:#F5F3EF;padding:0 16px;font:15px Manrope}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:72px 24px 32px;max-width:1360px;margin:0 auto;font-size:14px}
+.fcols b{display:block;color:#F5F3EF;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.fcols a{display:block;margin-bottom:10px}
+@media (max-width:700px){
+ .hero{grid-template-columns:1fr;gap:32px;padding-top:28px}
+ .hero h1{font-size:46px}
+ .cats{grid-template-columns:repeat(2,1fr)}
+ .offer{grid-template-columns:1fr}
+ .offer .txt{padding:36px 24px}.offer h2{font-size:36px}
+ .vals,.fcols{grid-template-columns:1fr}
+ .news form{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="ann">Бесплатная доставка от 15 000 ₽ · Возврат в течение 30 дней</div>
+<header><div class="hd">
+<nav class="nav"><a href="#">Новинки</a><a href="shop.html">Каталог</a><a href="product.html">Верхняя одежда</a><a href="#">О бренде</a></nav>
+<a class="logo" href="index.html">ÉVORE</a>
+<div class="icons"><svg class="hide-m" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><svg class="hide-m" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="badge-n"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>2</span></span></div>
+</div></header>
+
+<section class="wrap hero">
+<div>
+<p class="eyebrow">Осень — Зима 2026</p>
+<h1 class="serif">Искусство <em>тихой</em> элегантности</h1>
+<p class="lead">Безупречно скроенная верхняя одежда, тонкий трикотаж и базовый гардероб из продуманных материалов — вещи, которые носят годами.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn d" href="shop.html">Смотреть коллекцию</a><a class="btn" href="#">Лукбук</a></div>
+</div>
+<div>
+<div class="ph"><span class="tag">Новинка</span><img src="img/evore-overcoat-beige.png" alt="Шерстяное пальто «Ателье», бежевый"></div>
+<div class="info"><div><p class="serif" style="margin:0;font-size:20px">Шерстяное пальто «Ателье»</p><p style="margin:4px 0 0;font-size:13px;color:#5F5A54">Цвет: Бежевый · 49 900 ₽</p></div>
+<div class="sws"><i class="sw" style="background:#151515"></i><i class="sw" style="background:#ECE6DA"></i><i class="sw" style="background:#5A3B2A"></i><i class="sw on" style="background:#CBB598"></i><i class="sw" style="background:#1F2A44"></i></div></div>
+</div>
+</section>
+
+<div class="marq"><span>Верхняя одежда</span><span>·</span><span>Трикотаж</span><span>·</span><span>Костюмы</span><span>·</span><span>Деним</span><span>·</span><span>Платья</span><span>·</span><span>База</span><span>·</span><span>Верхняя одежда</span><span>·</span><span>Трикотаж</span></div>
+
+<section class="wrap" style="padding-top:96px">
+<div class="sec-h"><div><p class="eyebrow">Только что поступили</p><h2 class="serif">Новинки</h2></div><a class="more" href="shop.html">Все новинки →</a></div>
+<div class="grid4" id="arrivals"></div>
+</section>
+
+<section class="wrap" style="padding-top:96px">
+<div class="sec-h"><div><p class="eyebrow">Категории</p><h2 class="serif">Собранный гардероб</h2></div></div>
+<div class="cats" id="cats"></div>
+</section>
+
+<section class="wrap"><div class="offer">
+<div class="txt"><p class="eyebrow" style="color:#C9C2B8">Специальное предложение</p><h2 class="serif">Скидки до 30% на избранную верхнюю одежду</h2><p style="margin:0;color:#C9C2B8;font-size:16px;line-height:1.7;max-width:440px">Пальто из двусторонней шерсти и другие модели сезона — по специальным ценам до конца ноября.</p><div><a class="btn" style="background:#F5F3EF;color:#141414;border-color:#F5F3EF" href="shop.html">Выбрать со скидкой</a></div></div>
+<div class="ph"><span class="tag sale" style="left:auto;right:24px;top:24px">−22%</span><img src="img/evore-hero-aw26.png" alt="" style="object-position:50% 22%"></div>
+</div></section>
+
+<section class="wrap" style="padding-top:96px">
+<div class="sec-h"><div><p class="eyebrow">Выбор покупателей</p><h2 class="serif">Хиты продаж</h2></div><a class="more" href="shop.html">Смотреть все →</a></div>
+<div class="grid4" id="best"></div>
+</section>
+
+<section class="wrap" style="padding:96px 24px"><div class="vals">
+<div><p class="serif" style="font-size:22px;color:#141414;margin-bottom:10px">Продуманные материалы</p><p>Шерсть, кашемир, лён и органический хлопок от проверенных производителей тканей.</p></div>
+<div><p class="serif" style="font-size:22px;color:#141414;margin-bottom:10px">Простой возврат</p><p>Не подошёл размер или цвет — вернём деньги в течение 30 дней после покупки.</p></div>
+<div><p class="serif" style="font-size:22px;color:#141414;margin-bottom:10px">Безопасная оплата</p><p>Банковские карты, СБП и оплата при получении. Данные защищены шифрованием.</p></div>
+</div></section>
+
+<section class="news"><h2 class="serif" style="margin:0 0 16px;font-size:40px">Письма из ателье</h2><p style="margin:0;color:#5F5A54;font-size:16px">Первыми узнавайте о новых коллекциях и закрытых распродажах. −10% на первый заказ.</p>
+<form><input placeholder="Ваш e-mail" aria-label="E-mail"><button class="btn d" type="button">Подписаться</button></form></section>
+
+<footer><div class="fcols">
+<div><span class="logo" style="color:#F5F3EF;font-size:26px">ÉVORE</span><p style="line-height:1.7">Одежда вне сезонов и трендов.</p></div>
+<div><b>Каталог</b><a>Новинки</a><a>Верхняя одежда</a><a>Трикотаж</a><a>Распродажа</a></div>
+<div><b>Покупателям</b><a>Доставка и оплата</a><a>Возврат</a><a>Таблица размеров</a><a>Отследить заказ</a></div>
+<div><b>Компания</b><a>О бренде</a><a>Контакты</a><a>Telegram</a><a>ВКонтакте</a></div>
+</div><div style="max-width:1360px;margin:0 auto;padding:24px;border-top:1px solid #2E2C2A;font-size:12px">© 2026 ÉVORE. Все права защищены.</div></footer>
+
+<a class="wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
+<script src="data.js"></script>
+<script>
+document.getElementById('arrivals').innerHTML=['p05','p14','p02','p06'].map(cardHTML).join('');
+document.getElementById('best').innerHTML=['p03','p09','p13','p01'].map(cardHTML).join('');
+const cats=[['Верхняя одежда','evore-overcoat-beige','8 моделей'],['Трикотаж','evore-p04-grey','5 моделей'],['Костюмы','evore-p15-navy','3 модели'],['Деним','evore-p07-indigo','3 модели'],['Рубашки','evore-p13-white','4 модели'],['База','evore-p01-white','5 моделей']];
+document.getElementById('cats').innerHTML=cats.map(c=>`<a><div class="ph"><img src="img/${c[1]}.png" alt=""></div><div class="lab"><span class="serif" style="font-size:20px">${c[0]}</span><span style="font-size:12px;color:#5F5A54">${c[2]}</span></div></a>`).join('');
+</script>
+</body>
+</html>
