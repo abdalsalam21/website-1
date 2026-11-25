@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉVORE — Каталог</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 32px}
+.top h1{margin:0;font-size:64px}
+.ctrl{display:flex;gap:12px}
+.ctrl .f{min-height:44px;border:1px solid #CFC9C1;background:#fff;display:flex;align-items:center;padding:0 14px;font-size:14px;gap:10px;color:#5F5A54}
+.lay{display:flex;gap:48px;align-items:flex-start}
+aside{flex:0 0 240px;display:flex;flex-direction:column;gap:32px}
+aside h3{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.fl{display:flex;justify-content:space-between;font-size:14px;padding:8px 0}
+.fl span{color:#5F5A54;font-size:12px}
+.fl.on{color:#6E2A26;font-weight:700}
+.cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cgrid i{width:30px;height:30px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.cgrid i.on{box-shadow:0 0 0 2px #F5F3EF,0 0 0 3px #141414}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips b{min-width:48px;height:40px;border:1px solid #CFC9C1;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px}
+.chips b.on{background:#141414;color:#F5F3EF;border-color:#141414}
+.act{display:flex;gap:8px;margin-bottom:24px}
+.act b{background:#141414;color:#F5F3EF;font-weight:400;font-size:13px;padding:9px 14px}
+.items{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px 20px}
+@media (max-width:700px){.lay{flex-direction:column}aside{display:none}.items{grid-template-columns:repeat(2,1fr);gap:24px 12px}.top{flex-direction:column;align-items:flex-start}.top h1{font-size:40px}.ctrl{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="hd">
+<nav class="nav"><a href="#">Новинки</a><a class="on" href="shop.html">Каталог</a><a href="product.html">Верхняя одежда</a><a href="#">О бренде</a></nav>
+<a class="logo" href="index.html">ÉVORE</a>
+<div class="icons"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><svg class="hide-m" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="badge-n"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>3</span></span></div>
+</div></header>
+<main class="wrap" style="padding-top:36px;padding-bottom:96px">
+<p style="font-size:12px;color:#5F5A54;margin:0">Главная / Каталог</p>
+<div class="top"><div><h1 class="serif">Вся коллекция</h1><p style="margin:8px 0 0;color:#5F5A54;font-size:14px">24 товара</p></div>
+<div class="ctrl"><div class="f" style="width:260px">⌕&nbsp; Поиск: пальто, кашемир…</div><div class="f">Сортировка: <b style="color:#141414;font-weight:500">По популярности ▾</b></div></div></div>
+<div class="lay">
+<aside>
+<div><h3>Категория</h3><div class="fl on">Все категории<span>24</span></div><div class="fl">Футболки<span>1</span></div><div class="fl">Поло<span>1</span></div><div class="fl">Худи<span>1</span></div><div class="fl">Свитшоты<span>1</span></div><div class="fl">Куртки<span>1</span></div><div class="fl">Кожаные куртки<span>1</span></div><div class="fl">Зимние пальто<span>2</span></div><div class="fl">Джинсы<span>1</span></div><div class="fl">Костюмы<span>1</span></div></div>
+<div><h3>Цена</h3><div class="fl" style="justify-content:flex-start;gap:12px">◉&nbsp;Любая</div><div class="fl" style="justify-content:flex-start;gap:12px">○&nbsp;До 10 000 ₽</div><div class="fl" style="justify-content:flex-start;gap:12px">○&nbsp;10 000 – 25 000 ₽</div><div class="fl" style="justify-content:flex-start;gap:12px">○&nbsp;От 25 000 ₽</div></div>
+<div><h3>Цвет</h3><div class="cgrid" id="cg"></div></div>
+<div><h3>Размер</h3><div class="chips"><b>XS</b><b>S</b><b class="on">M</b><b>L</b><b>XL</b><b>30</b><b>32</b><b>34</b></div></div>
+</aside>
+<section style="flex:1">
+<div class="act"><b>Размер M ×</b></div>
+<div class="items" id="items"></div>
+</section>
+</div>
+</main>
+<a class="wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></svg></a>
+<script src="data.js"></script>
+<script>
+document.getElementById('items').innerHTML=['p08','p06','p05','p15','p03','p13','p09','p14','p12'].map(cardHTML).join('');
+document.getElementById('cg').innerHTML=['#151515','#F4F3EF','#ECE6DA','#1F2A44','#CDBA9A','#2F4A3A','#3A3A3C','#D6CBB5','#9AA58E','#A9A9A6','#5E1E25','#5B5E3C','#7B4A2B','#2E3D5C','#6F87A6','#B48A5A','#CBB598','#5A3B2A'].map((h,i)=>`<i class="${i===3?'on':''}" style="background:${h}"></i>`).join('');
+</script>
+</body>
+</html>
