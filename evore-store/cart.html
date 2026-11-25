@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Корзина и избранное — ÉVORE</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.tabs{display:flex;gap:36px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.tabb{min-height:52px;border:0;background:transparent;padding:0 2px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;transition:color .4s,border-color .4s}
+.tabb.on{color:var(--ink);border-color:var(--ink)}
+.lay{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.items{flex:999 1 560px;min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.row .ph{width:120px;flex:none;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.row .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.row .bd{flex:1 1 220px;display:flex;flex-direction:column;gap:6px}
+.row .top{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.row small{font-size:13px;color:var(--muted)}
+.row .act{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:10px}
+.qty{display:flex;align-items:center;border:1px solid #CFC9C1}
+.qty button{width:40px;height:40px;border:0;background:transparent;font-size:18px}
+.qty span{min-width:30px;text-align:center;font-weight:600}
+.sum{flex:1 1 340px;max-width:100%;background:#fff;border:1px solid #E4DFD8;padding:32px;display:flex;flex-direction:column;gap:14px;position:sticky;top:100px}
+.sum .ln{display:flex;justify-content:space-between;font-size:15px}
+.sum .ln span:first-child{color:var(--muted)}
+.promo{display:flex;gap:8px}
+.promo input{flex:1;min-width:0;min-height:46px;border:1px solid #CFC9C1;background:var(--bg);padding:0 14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.field input,.field textarea{min-height:46px;border:1px solid #CFC9C1;background:var(--bg);padding:10px 14px;color:var(--ink)}
+.empty{padding:72px 24px;text-align:center;border:1px solid var(--line)}
+.done{max-width:620px;margin:24px auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;animation:rise .8s both}
+.done .ok{width:72px;height:72px;border-radius:99px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap" style="padding-top:44px">
+<div class="tabs" role="tablist"><button class="tabb" role="tab" id="tBag" data-tab="bag"></button><button class="tabb" role="tab" id="tWish" data-tab="wish"></button></div>
+<div id="view"></div>
+</main>
+<div id="site-footer"></div>
+
+<script src="js/app.js"></script>
+<script>
+renderChrome('');
+const $ = id => document.getElementById(id);
+let tab = location.hash === '#wishlist' ? 'wish' : 'bag';
+let promoOk = store.get('promo', false), promoMsg = '', done = null;
+const PROMO = 'EVORE10';
+
+function totals() {
+  const sub = Cart.subtotal(); const disc = promoOk ? Math.round(sub * 0.1) : 0;
+  const ship = sub === 0 || sub - disc >= SITE.freeShipping ? 0 : SITE.shippingPrice;
+  return { sub, disc, ship, total: sub - disc + ship };
+}
+function bagView() {
+  const items = Cart.items();
+  if (done) return `<section class="done" role="status"><div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h1 class="serif" style="margin:0;font-size:42px">Заказ ${done} отправлен</h1>
+    <p style="margin:0;color:var(--muted);line-height:1.7">Мы получили ваш заказ в WhatsApp и свяжемся с вами для подтверждения и доставки. Если WhatsApp не открылся, позвоните нам: <a href="tel:${SITE.phone.replace(/[^+\d]/g, '')}" style="text-decoration:underline">${esc(SITE.phone)}</a>.</p>
+    <a class="btn btn-d" href="shop.html">Продолжить покупки</a></section>`;
+  if (!items.length) return `<div class="empty"><p class="serif" style="margin:0 0 8px;font-size:30px">Корзина пуста</p><p style="margin:0 0 24px;color:var(--muted)">Загляните в каталог или перенесите вещи из избранного.</p><a class="btn btn-d" href="shop.html">В каталог</a></div>`;
+  const t = totals();
+  const rows = items.map((i, n) => { const p = byId(i.id); return `<article class="row" style="animation-delay:${n * .05}s">
+    <a class="ph" href="product.html?id=${p.id}&c=${i.color}"><img src="${imgOf(p, i.color)}" alt="${esc(p.name)}"></a>
+    <div class="bd"><div class="top"><a href="product.html?id=${p.id}&c=${i.color}" style="font-weight:500">${esc(p.name)}</a><b style="white-space:nowrap">${rub(p.price * i.qty)}</b></div>
+    <small>Цвет: ${COL[i.color] ? COL[i.color][0] : ''} · Размер: ${i.size}</small><small>${rub(p.price)} за шт.</small>
+    <div class="act"><div class="qty"><button data-dec="${n}" aria-label="Меньше">−</button><span>${i.qty}</span><button data-inc="${n}" aria-label="Больше">+</button></div>
+    <div style="display:flex;gap:20px"><button class="link" data-save="${n}">В избранное</button><button class="link" data-del="${n}">Удалить</button></div></div></div></article>`; }).join('');
+  return `<div class="lay"><section class="items" aria-label="Товары в корзине">${rows}</section>
+  <aside class="sum" aria-label="Итог заказа">
+    <h2 class="serif" style="margin:0 0 6px;font-size:28px">Ваш заказ</h2>
+    <div class="ln"><span>Товары (${Cart.count()})</span><span>${rub(t.sub)}</span></div>
+    ${promoOk ? `<div class="ln" style="color:var(--accent)"><span style="color:inherit">Промокод ${PROMO}</span><span>−${rub(t.disc)}</span></div>` : ''}
+    <div class="ln"><span>Доставка</span><span>${t.ship ? rub(t.ship) : 'Бесплатно'}</span></div>
+    ${t.ship ? `<small style="color:var(--muted)">До бесплатной доставки: ${rub(SITE.freeShipping - (t.sub - t.disc))}</small>` : ''}
+    <form class="promo" id="promoForm"><label class="sr" for="promo">Промокод</label><input id="promo" placeholder="Промокод" autocomplete="off"><button class="btn btn-l" style="min-height:46px;padding:0 16px">Применить</button></form>
+    ${promoMsg ? `<p role="status" style="margin:0;font-size:13px;color:${promoOk ? '#1F6B4A' : 'var(--accent)'}">${promoMsg}</p>` : ''}
+    <div class="total"><b>Итого</b><span class="serif" style="font-size:30px">${rub(t.total)}</span></div>
+    <form id="order" style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
+      <label class="field">Имя<input name="name" required autocomplete="name"></label>
+      <label class="field">Телефон<input name="phone" type="tel" required autocomplete="tel" placeholder="+7"></label>
+      <label class="field">Город и адрес доставки<input name="addr" required autocomplete="street-address"></label>
+      <label class="field">Комментарий (необязательно)<textarea name="note" rows="2"></textarea></label>
+      <button class="btn btn-d" type="submit" style="min-height:56px">Оформить заказ в WhatsApp</button>
+      <small style="color:var(--muted);line-height:1.6;text-align:center">Заказ придёт нам в WhatsApp. Оплата — картой, СБП или при получении после примерки.</small>
+    </form>
+  </aside></div>`;
+}
+function wishView() {
+  const ids = Wish.ids();
+  if (!ids.length) return `<div class="empty"><p class="serif" style="margin:0 0 8px;font-size:30px">В избранном пока пусто</p><p style="margin:0 0 24px;color:var(--muted)">Нажмите на сердечко на карточке товара, чтобы сохранить его здесь.</p><a class="btn btn-d" href="shop.html">В каталог</a></div>`;
+  return `<div class="grid4">${ids.map(id => byId(id)).map(cardHTML).join('')}</div>`;
+}
+function draw() {
+  $('tBag').textContent = `Корзина (${Cart.count()})`; $('tWish').textContent = `Избранное (${Wish.ids().length})`;
+  ['tBag', 'tWish'].forEach(t => { const on = $(t).dataset.tab === tab; $(t).classList.toggle('on', on); $(t).setAttribute('aria-selected', on); });
+  $('view').innerHTML = tab === 'bag' ? bagView() : wishView();
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; history.replaceState(null, '', tab === 'wish' ? '#wishlist' : 'cart.html'); draw(); });
+$('view').addEventListener('click', e => {
+  const items = Cart.items(); const d = e.target.dataset;
+  if (d.inc) { items[+d.inc].qty = Math.min(9, items[+d.inc].qty + 1); Cart.save(items); draw(); }
+  else if (d.dec) { items[+d.dec].qty = Math.max(1, items[+d.dec].qty - 1); Cart.save(items); draw(); }
+  else if (d.del) { items.splice(+d.del, 1); Cart.save(items); draw(); }
+  else if (d.save) { const it = items.splice(+d.save, 1)[0]; Cart.save(items); if (!Wish.has(it.id)) Wish.toggle(it.id); draw(); toast('Перенесено в избранное'); }
+  else if (e.target.closest('[data-wish]') || e.target.closest('[data-quick]')) setTimeout(draw, 0);
+});
+$('view').addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'promoForm') {
+    const v = $('promo').value.trim().toUpperCase();
+    promoOk = v === PROMO; store.set('promo', promoOk);
+    promoMsg = promoOk ? 'Промокод применён: скидка 10%.' : 'Промокод не найден.'; draw(); return;
+  }
+  if (e.target.id === 'order') {
+    const f = new FormData(e.target); const t = totals(); const no = 'EV-' + Date.now().toString().slice(-6);
+    const lines = Cart.items().map((i, n) => { const p = byId(i.id); return `${n + 1}. ${p.name} — ${COL[i.color][0]}, размер ${i.size}, ${i.qty} шт. — ${rub(p.price * i.qty)}`; });
+    const msg = [`Здравствуйте! Новый заказ ${no}`, '', ...lines, '', `Товары: ${rub(t.sub)}`, promoOk ? `Скидка (${PROMO}): −${rub(t.disc)}` : '', `Доставка: ${t.ship ? rub(t.ship) : 'бесплатно'}`, `Итого: ${rub(t.total)}`, '',
+      `Имя: ${f.get('name')}`, `Телефон: ${f.get('phone')}`, `Адрес: ${f.get('addr')}`, f.get('note') ? `Комментарий: ${f.get('note')}` : ''].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+    window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    Cart.save([]); store.set('promo', false); promoOk = false; promoMsg = ''; done = no; draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+window.addEventListener('hashchange', () => { tab = location.hash === '#wishlist' ? 'wish' : 'bag'; done = null; draw(); });
+draw();
+</script>
+</body>
+</html>

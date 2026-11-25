@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉVORE — одежда вне сезонов и трендов</title>
+<meta name="description" content="ÉVORE — интернет-магазин премиальной одежды: пальто, трикотаж, костюмы, деним и базовый гардероб из натуральных материалов.">
+<meta property="og:title" content="ÉVORE — одежда вне сезонов и трендов">
+<meta property="og:image" content="img/evore-hero-aw26.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center;padding-top:48px;padding-bottom:64px}
+.hero h1{margin:24px 0;font-size:clamp(46px,6.4vw,92px);line-height:1.02;letter-spacing:-.01em}
+.hero .lead{margin:0 0 32px;font-size:17px;line-height:1.7;color:var(--muted);max-width:460px}
+.hero .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:18px}
+.hero .sw{width:28px;height:28px}
+.marq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
+.marq div{display:flex;width:max-content;gap:48px;font-family:'Playfair Display',serif;font-style:italic;font-size:28px;white-space:nowrap;animation:marq 40s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
+.tile .ph{aspect-ratio:3/4;overflow:hidden;background:var(--card)}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile .lab{display:flex;flex-direction:column;gap:2px;padding:14px 2px 0}
+.offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));background:var(--ink);color:var(--bg);overflow:hidden}
+.offer .tx{padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;gap:24px}
+.offer h2{margin:0;font-size:clamp(36px,4.4vw,60px);line-height:1.08}
+.offer .ph{position:relative;min-height:420px;background:#2A2826}
+.offer .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px;border-top:1px solid var(--line);padding-top:48px}
+.vals p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+.vals h3{margin:0 0 10px;font-size:22px}
+.news{background:var(--soft);text-align:center;padding:96px 24px;margin-top:96px}
+.news form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px;margin:24px auto 0}
+.news input{flex:1 1 240px;min-height:50px;border:1px solid var(--ink);background:var(--bg);padding:0 16px}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="wrap hero">
+<div class="reveal">
+<p class="eyebrow">Осень — Зима 2026</p>
+<h1 class="serif">Искусство <em>тихой</em> элегантности</h1>
+<p class="lead">Безупречно скроенная верхняя одежда, тонкий трикотаж и базовый гардероб из продуманных материалов — вещи, которые носят годами.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-d" href="shop.html">Смотреть коллекцию</a><a class="btn btn-l" href="product.html?id=p08&c=beige">Пальто сезона</a></div>
+</div>
+<div class="reveal">
+<a class="ph" id="heroLink" href="product.html?id=p08&c=beige"><span class="tag">Новинка</span><img id="heroImg" src="img/evore-overcoat-beige.jpg" alt="Шерстяное пальто «Ателье», бежевый" width="747" height="1023"></a>
+<div class="info"><div><p class="serif" style="margin:0;font-size:20px">Шерстяное пальто «Ателье»</p><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">Цвет: <span id="heroColor">Бежевый</span> · 49 900 ₽</p></div>
+<div class="sws" id="heroSw" role="radiogroup" aria-label="Цвет пальто"></div></div>
+</div>
+</section>
+
+<div class="marq" aria-hidden="true"><div><span>Верхняя одежда</span><span>·</span><span>Трикотаж</span><span>·</span><span>Костюмы</span><span>·</span><span>Деним</span><span>·</span><span>Рубашки</span><span>·</span><span>База</span><span>·</span><span>Верхняя одежда</span><span>·</span><span>Трикотаж</span><span>·</span><span>Костюмы</span><span>·</span><span>Деним</span><span>·</span><span>Рубашки</span><span>·</span><span>База</span><span>·</span></div></div>
+
+<section class="wrap sec">
+<div class="sec-h reveal"><div><p class="eyebrow">Только что поступили</p><h2 class="serif">Новинки</h2></div><a class="more" href="shop.html?sort=new">Все новинки →</a></div>
+<div class="grid4" id="arrivals"></div>
+</section>
+
+<section class="wrap sec">
+<div class="sec-h reveal"><div><p class="eyebrow">Категории</p><h2 class="serif">Собранный гардероб</h2></div></div>
+<div class="cats" id="cats"></div>
+</section>
+
+<section class="wrap sec"><div class="offer reveal">
+<div class="tx"><p class="eyebrow" style="color:#C9C2B8">Специальное предложение</p><h2 class="serif">−10% на первый заказ</h2><p style="margin:0;color:#C9C2B8;font-size:16px;line-height:1.7;max-width:440px">Введите промокод <b style="color:var(--bg)">EVORE10</b> в корзине — скидка применится ко всему заказу.</p><div><a class="btn" style="background:var(--bg);color:var(--ink);border-color:var(--bg)" href="shop.html">Выбрать вещи</a></div></div>
+<div class="ph"><img src="img/evore-hero-aw26.jpg" alt="Модель в пальто цвета кэмел и кремовом свитере" loading="lazy"></div>
+</div></section>
+
+<section class="wrap sec">
+<div class="sec-h reveal"><div><p class="eyebrow">Выбор покупателей</p><h2 class="serif">Хиты продаж</h2></div><a class="more" href="shop.html?sort=pop">Смотреть все →</a></div>
+<div class="grid4" id="best"></div>
+</section>
+
+<section class="wrap sec"><div class="vals">
+<div class="reveal"><h3 class="serif">Продуманные материалы</h3><p>Шерсть, кашемир, лён и органический хлопок от проверенных производителей тканей.</p></div>
+<div class="reveal"><h3 class="serif">Примерка перед оплатой</h3><p>Курьер подождёт, пока вы примерите вещи. Оплачиваете только то, что подошло.</p></div>
+<div class="reveal"><h3 class="serif">Связь в WhatsApp</h3><p>Поможем с размером и ответим на любой вопрос — просто напишите нам.</p></div>
+</div></section>
+
+<section class="news">
+<h2 class="serif" style="margin:0 0 14px;font-size:40px">Письма из ателье</h2>
+<p style="margin:0;color:var(--muted);font-size:16px">Первыми узнавайте о новых коллекциях и закрытых распродажах.</p>
+<form id="newsForm"><label class="sr" for="nlEmail">Электронная почта</label><input id="nlEmail" type="email" required placeholder="Ваш e-mail"><button class="btn btn-d" type="submit">Подписаться</button></form>
+<p id="newsOk" role="status" style="margin:18px 0 0;font-weight:600"></p>
+</section>
+</main>
+<div id="site-footer"></div>
+
+<script src="js/app.js"></script>
+<script>
+renderChrome('home');
+const coat = byId('p08'); const hk = keys(coat); let cur = 'beige';
+const sw = document.getElementById('heroSw');
+function drawHero() {
+  sw.innerHTML = hk.map(k => `<button class="sw${k === cur ? ' on' : ''}" role="radio" aria-checked="${k === cur}" aria-label="${COL[k][0]}" data-k="${k}" style="background:${COL[k][1]}"></button>`).join('');
+}
+sw.addEventListener('click', e => {
+  const b = e.target.closest('[data-k]'); if (!b) return; cur = b.dataset.k;
+  const img = document.getElementById('heroImg'); img.classList.remove('fade-in'); void img.offsetWidth;
+  img.src = imgOf(coat, cur); img.alt = 'Шерстяное пальто «Ателье», ' + COL[cur][0].toLowerCase(); img.classList.add('fade-in');
+  document.getElementById('heroColor').textContent = COL[cur][0];
+  document.getElementById('heroLink').href = `product.html?id=p08&c=${cur}`; drawHero();
+});
+drawHero();
+hk.forEach(k => { const i = new Image(); i.src = imgOf(coat, k); });
+document.getElementById('arrivals').innerHTML = PRODUCTS.filter(p => p.badge === 'Новинка').slice(0, 4).map(cardHTML).join('');
+document.getElementById('best').innerHTML = [...PRODUCTS].sort((a, b) => b.reviews - a.reviews).slice(0, 4).map(cardHTML).join('');
+const groups = ['Верхняя одежда', 'Трикотаж', 'Костюмы', 'Деним', 'Рубашки', 'База'];
+document.getElementById('cats').innerHTML = groups.map(g => {
+  const ps = PRODUCTS.filter(p => p.group === g); const p = ps[0];
+  return `<a class="tile reveal" href="shop.html?group=${encodeURIComponent(g)}"><div class="ph"><img src="${imgOf(p, keys(p)[keys(p).length > 1 ? 3 : 0])}" alt="" loading="lazy"></div><div class="lab"><span class="serif" style="font-size:20px">${g}</span><span style="font-size:12px;color:var(--muted)">${ps.length} ${plural(ps.length, 'модель', 'модели', 'моделей')}</span></div></a>`;
+}).join('');
+document.getElementById('newsForm').addEventListener('submit', e => { e.preventDefault(); e.target.hidden = true; document.getElementById('newsOk').textContent = 'Спасибо! Вы подписаны на рассылку.'; });
+</script>
+</body>
+</html>

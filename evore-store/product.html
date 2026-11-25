@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Товар — ÉVORE</title>
+<meta name="description" content="Карточка товара ÉVORE: выбор цвета и размера, описание, состав и доставка.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pg{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start}
+.gal{flex:999 1 520px;min-width:0;display:flex;flex-wrap:wrap-reverse;gap:16px}
+.thumbs{flex:1 1 88px;max-width:100%;display:flex;flex-direction:column;gap:12px}
+.thumb{width:88px;aspect-ratio:4/5;padding:0;border:0;overflow:hidden;background:var(--card);transition:opacity .3s,box-shadow .3s}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.thumb.on{box-shadow:0 0 0 1px var(--ink)}
+.thumb:not(.on){opacity:.7}.thumb:hover{opacity:1}
+.main{flex:999 1 400px;min-width:0;position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--card);cursor:zoom-in}
+.main img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.main.zoom img{transform:scale(2);cursor:zoom-out}
+.main .cap{position:absolute;left:18px;bottom:18px;background:rgba(245,243,239,.92);font-size:12px;letter-spacing:.06em;padding:8px 12px}
+.info{flex:1 1 360px;max-width:100%;display:flex;flex-direction:column;gap:26px;position:sticky;top:100px}
+.info h1{margin:10px 0;font-size:clamp(32px,3.2vw,44px);line-height:1.1}
+.csw{display:flex;flex-wrap:wrap;gap:14px}
+.csw .sw{width:40px;height:40px}
+.csw .sw.on{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink);transform:scale(1.05)}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.size{min-width:56px;min-height:48px;border:1px solid #CFC9C1;background:transparent;font-weight:500;transition:background .3s,color .3s,border-color .3s}
+.size.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.buy{display:flex;gap:10px}
+.qty{display:flex;align-items:center;border:1px solid #CFC9C1}
+.qty button{width:44px;height:54px;border:0;background:transparent;font-size:18px}
+.qty span{min-width:26px;text-align:center;font-weight:600}
+.add{flex:1;min-height:56px}
+.wl{width:56px;border:1px solid var(--ink);background:transparent;display:flex;align-items:center;justify-content:center}
+.wl svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5;transition:fill .3s}
+.wl.on svg{fill:var(--accent);stroke:var(--accent)}
+.err{margin:0;font-size:13px;color:var(--accent)}
+.tabs{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.tab{min-height:48px;border:0;background:transparent;padding:0;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.tab.on{color:var(--ink);border-color:var(--ink)}
+.tabtx{margin:18px 0 0;font-size:15px;line-height:1.75;color:#3E3A36}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+th,td{padding:8px;border-bottom:1px solid var(--line)}
+.guide{border:1px solid var(--line);background:#fff;padding:14px;overflow-x:auto}
+.perks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+@media (max-width:860px){.thumbs{flex-direction:row}.thumb{width:72px}.info{position:static}}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap" style="padding-top:28px">
+<nav class="crumbs" aria-label="Навигационная цепочка" id="crumbs"></nav>
+<div class="pg">
+<section class="gal" aria-label="Галерея">
+<div class="thumbs" id="thumbs" role="tablist" aria-label="Ракурсы"></div>
+<div class="main" id="main" title="Нажмите, чтобы приблизить"><span class="tag" id="badge" hidden></span><img id="mainImg" alt=""><span class="cap" id="cap"></span></div>
+</section>
+<section class="info" aria-label="О товаре">
+<div><p class="eyebrow" id="cat"></p><h1 class="serif" id="name"></h1>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline"><span id="price" style="font-size:22px;font-weight:600"></span><span id="was" style="color:var(--muted);text-decoration:line-through"></span><span id="rating" style="font-size:13px;color:var(--muted)"></span></div></div>
+<div><p style="margin:0 0 14px;font-size:13px"><span style="color:var(--muted)">Цвет:</span> <b id="colorName" style="font-weight:600"></b></p><div class="csw" id="colors" role="radiogroup" aria-label="Цвет"></div></div>
+<div id="size"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px"><span><span style="color:var(--muted)">Размер:</span> <b id="sizeName" style="font-weight:600">не выбран</b></span><button class="link" id="guideBtn" aria-expanded="false">Таблица размеров</button></div>
+<div class="sizes" id="sizes" role="radiogroup" aria-label="Размер"></div>
+<div class="guide" id="guide" hidden style="margin-top:12px"></div>
+<p class="err" id="err" role="alert" hidden style="margin-top:10px">Пожалуйста, выберите размер.</p></div>
+<div class="buy"><div class="qty"><button id="dec" aria-label="Меньше">−</button><span id="qty" aria-live="polite">1</span><button id="inc" aria-label="Больше">+</button></div>
+<button class="btn btn-d add" id="add"></button><button class="wl" id="wl" aria-label="В избранное" aria-pressed="false"></button></div>
+<ul class="perks"><li>Доставка по России за 2–5 дней</li><li>Примерка перед оплатой</li><li>Помощь с размером в WhatsApp</li></ul>
+<div><div class="tabs" role="tablist"><button class="tab on" data-tab="0" role="tab" aria-selected="true">Описание</button><button class="tab" data-tab="1" role="tab" aria-selected="false">Состав и уход</button><button class="tab" data-tab="2" role="tab" aria-selected="false">Доставка</button></div><p class="tabtx" id="tabtx"></p></div>
+</section>
+</div>
+<section class="sec"><div class="sec-h"><h2 class="serif" style="margin:0">С этим носят</h2><a class="more" href="shop.html">Весь каталог →</a></div><div class="grid4" id="related"></div></section>
+</main>
+<div id="site-footer"></div>
+
+<script src="js/app.js"></script>
+<script>
+renderChrome('outer');
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const p = byId(qs.get('id')) || PRODUCTS[0];
+const ck = keys(p);
+let color = ck.includes(qs.get('c')) ? qs.get('c') : ck[0], size = '', qty = 1, view = 0, tab = 0;
+const VIEWS = [['Спереди', '50% 20%', 1], ['Крупный план', '50% 30%', 2.2]];
+
+document.title = p.name + ' — ÉVORE';
+$('crumbs').innerHTML = `<a href="index.html">Главная</a> / <a href="shop.html?group=${encodeURIComponent(p.group)}">${p.group}</a> / <span style="color:var(--ink)">${esc(p.name)}</span>`;
+$('cat').textContent = p.cat; $('name').textContent = p.name;
+$('price').textContent = rub(p.price); if (p.was) { $('was').textContent = rub(p.was); $('price').style.color = 'var(--accent)'; }
+$('rating').textContent = `★ ${p.rating} · ${p.reviews} ${plural(p.reviews, 'отзыв', 'отзыва', 'отзывов')}`;
+if (p.badge) { $('badge').hidden = false; $('badge').textContent = p.badge; if (p.badge === 'Скидка') $('badge').classList.add('sale'); }
+$('wl').innerHTML = I.heart;
+ck.forEach(k => { const i = new Image(); i.src = imgOf(p, k); });
+
+function drawImage(animate) {
+  const img = $('mainImg'); const v = VIEWS[view];
+  if (animate) { img.classList.remove('fade-in'); void img.offsetWidth; img.classList.add('fade-in'); }
+  img.src = imgOf(p, color); img.alt = `${p.name}, цвет ${COL[color][0].toLowerCase()}, ${v[0].toLowerCase()}`;
+  img.style.objectPosition = v[1]; img.style.transform = v[2] > 1 ? `scale(${v[2]})` : ''; img.style.transformOrigin = '50% 32%';
+  $('main').classList.remove('zoom');
+  $('cap').textContent = COL[color][0] + ' · ' + v[0];
+  $('thumbs').innerHTML = VIEWS.map((vv, i) => `<button class="thumb${i === view ? ' on' : ''}" role="tab" aria-selected="${i === view}" aria-label="${vv[0]}" data-view="${i}"><img src="${imgOf(p, color)}" alt="" style="${vv[2] > 1 ? `transform:scale(${vv[2]});transform-origin:50% 32%` : ''}"></button>`).join('');
+}
+function drawColors() {
+  $('colorName').textContent = COL[color][0];
+  $('colors').innerHTML = ck.map(k => `<button class="sw${k === color ? ' on' : ''}" role="radio" aria-checked="${k === color}" aria-label="${COL[k][0]}" title="${COL[k][0]}" data-k="${k}" style="background:${COL[k][1]}"></button>`).join('');
+}
+function drawSizes() {
+  $('sizeName').textContent = size || 'не выбран';
+  $('sizes').innerHTML = p.sizes.map(z => `<button class="size${z === size ? ' on' : ''}" role="radio" aria-checked="${z === size}" data-z="${z}">${z}</button>`).join('');
+}
+function drawBuy() {
+  $('qty').textContent = qty; $('add').textContent = 'В корзину — ' + rub(p.price * qty);
+  const w = Wish.has(p.id); $('wl').classList.toggle('on', w); $('wl').setAttribute('aria-pressed', w);
+}
+const TABS = [p.desc, p.care, `Курьерская доставка по Москве и Санкт-Петербургу — 1–2 дня, по России — 2–5 дней. Бесплатно от ${rub(SITE.freeShipping)}, иначе ${rub(SITE.shippingPrice)}. Примерка перед оплатой, возврат в течение ${SITE.returnDays} дней.`];
+function drawTab() { $('tabtx').textContent = TABS[tab]; document.querySelectorAll('.tab').forEach((t, i) => { t.classList.toggle('on', i === tab); t.setAttribute('aria-selected', i === tab); }); }
+
+const tops = p.sizes === TOP;
+$('guide').innerHTML = tops
+  ? '<table><thead><tr><th>Размер</th><th>RU</th><th>Грудь, см</th><th>Талия, см</th></tr></thead><tbody><tr><td>XS</td><td>42</td><td>84–88</td><td>68–72</td></tr><tr><td>S</td><td>44–46</td><td>88–92</td><td>72–76</td></tr><tr><td>M</td><td>48</td><td>96–100</td><td>80–84</td></tr><tr><td>L</td><td>50–52</td><td>104–108</td><td>88–92</td></tr><tr><td>XL</td><td>54</td><td>112–116</td><td>96–100</td></tr></tbody></table>'
+  : '<table><thead><tr><th>Размер</th><th>RU</th><th>Талия, см</th><th>Бёдра, см</th></tr></thead><tbody><tr><td>28</td><td>44</td><td>71–73</td><td>88–90</td></tr><tr><td>30</td><td>46</td><td>76–78</td><td>93–95</td></tr><tr><td>32</td><td>48</td><td>81–83</td><td>98–100</td></tr><tr><td>34</td><td>50</td><td>86–88</td><td>103–105</td></tr><tr><td>36</td><td>52</td><td>91–93</td><td>108–110</td></tr></tbody></table>';
+
+$('colors').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b || b.dataset.k === color) return; color = b.dataset.k; history.replaceState(null, '', `product.html?id=${p.id}&c=${color}`); drawColors(); drawImage(true); });
+$('thumbs').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; view = +b.dataset.view; drawImage(true); });
+$('main').addEventListener('click', e => { if (view === 0) { const r = e.currentTarget.getBoundingClientRect(); $('mainImg').style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; e.currentTarget.classList.toggle('zoom'); } });
+$('sizes').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; size = b.dataset.z; $('err').hidden = true; drawSizes(); });
+$('guideBtn').addEventListener('click', e => { const o = $('guide').hidden; $('guide').hidden = !o; e.currentTarget.setAttribute('aria-expanded', o); });
+$('inc').addEventListener('click', () => { qty = Math.min(9, qty + 1); drawBuy(); });
+$('dec').addEventListener('click', () => { qty = Math.max(1, qty - 1); drawBuy(); });
+$('add').addEventListener('click', () => {
+  if (!size) { $('err').hidden = false; $('size').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  Cart.add(p.id, color, size, qty);
+  toast(`Добавлено: ${esc(p.name)} · ${COL[color][0]} · ${size} <a href="cart.html">Оформить →</a>`); qty = 1; drawBuy();
+});
+$('wl').addEventListener('click', () => { const on = Wish.toggle(p.id); drawBuy(); toast(on ? 'Добавлено в избранное <a href="cart.html#wishlist">Открыть</a>' : 'Удалено из избранного'); });
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = +b.dataset.tab; drawTab(); });
+
+drawImage(false); drawColors(); drawSizes(); drawBuy(); drawTab();
+const rel = PRODUCTS.filter(x => x.id !== p.id && x.group !== p.group).sort((a, b) => b.reviews - a.reviews).slice(0, 4);
+$('related').innerHTML = rel.map(cardHTML).join('');
+if (location.hash === '#size') { $('guide').hidden = false; $('guideBtn').setAttribute('aria-expanded', 'true'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О бренде и контакты — ÉVORE</title>
+<meta name="description" content="ÉVORE — бренд одежды, который ценит крой, материал и время. Контакты, доставка, возврат и ответы на частые вопросы.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center;padding-top:64px}
+.hero h1{margin:20px 0;font-size:clamp(44px,5.6vw,80px);line-height:1.04}
+.hero .ph{aspect-ratio:4/5;overflow:hidden;background:var(--card)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.story{background:var(--ink);color:var(--bg);margin-top:96px}
+.story .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;padding-top:96px;padding-bottom:56px}
+.story p{margin:0 0 18px;font-size:16px;line-height:1.8;color:#D6D0C7}
+.pill{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;padding-bottom:96px}
+.pill div{border-top:1px solid #3A3835;padding-top:22px}
+.pill p{font-size:14px;color:#C9C2B8}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:64px}
+dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px}
+dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+dd{margin:0;font-size:15px;line-height:1.6}
+dd a{text-decoration:underline;text-underline-offset:4px}
+.soc{display:flex;flex-wrap:wrap;gap:10px}
+.soc a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid #CFC9C1;font-size:14px;transition:background .4s,color .4s,border-color .4s}
+.soc a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.form{background:#fff;border:1px solid #E4DFD8;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{min-height:50px;border:1px solid #CFC9C1;background:var(--bg);padding:12px 14px;color:var(--ink)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;cursor:pointer;font-size:16px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:300;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 24px;max-width:720px;font-size:15px;line-height:1.75;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="wrap hero">
+<div class="reveal"><p class="eyebrow">О бренде</p><h1 class="serif">Меньше вещей.<br><em>Лучше</em> вещи.</h1>
+<p style="margin:0;font-size:17px;line-height:1.75;color:var(--muted);max-width:520px">ÉVORE — бренд одежды, который ценит крой, материал и время. Мы создаём гардероб, который не нужно обновлять каждый сезон: вещи хорошо сочетаются между собой и служат годами.</p></div>
+<div class="ph reveal"><img src="img/evore-hero-aw26.jpg" alt="Модель в пальто цвета кэмел и кремовом свитере"></div>
+</section>
+
+<section class="story"><div class="wrap in">
+<div class="reveal"><p class="eyebrow" style="color:#C9C2B8">Наша история</p><h2 class="serif" style="margin:16px 0 0;font-size:clamp(36px,4vw,48px);line-height:1.1">Из небольшого ателье — к собственному бренду</h2></div>
+<div class="reveal"><p>ÉVORE начинался как ателье, где шили пальто по индивидуальным меркам. Со временем к нам начали обращаться за всем гардеробом — так появилась первая коллекция.</p><p>Сегодня мы разрабатываем каждую модель в собственной студии, работаем с проверенными производителями тканей и контролируем каждый этап — от лекала до последнего шва.</p></div>
+</div>
+<div class="wrap pill">
+<div class="reveal"><h3 class="serif" style="margin:0 0 8px;font-size:22px">Крой</h3><p>Каждое лекало проходит несколько примерок, прежде чем попасть в коллекцию.</p></div>
+<div class="reveal"><h3 class="serif" style="margin:0 0 8px;font-size:22px">Материалы</h3><p>Шерсть, кашемир, лён и хлопок — натуральные и долговечные ткани.</p></div>
+<div class="reveal"><h3 class="serif" style="margin:0 0 8px;font-size:22px">Ответственность</h3><p>Небольшие тиражи и ремонт изделий — чтобы вещи жили дольше.</p></div>
+</div></section>
+
+<section class="wrap sec" id="contact"><div class="contact">
+<div class="reveal" style="display:flex;flex-direction:column;gap:32px">
+<div><p class="eyebrow">Контакты</p><h2 class="serif" style="margin:12px 0 0;font-size:44px">Мы на связи</h2></div>
+<dl id="info"></dl>
+<div><p class="eyebrow" style="margin-bottom:14px">Соцсети</p><div class="soc"><a href="#" id="waLink" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/" target="_blank" rel="noopener">ВКонтакте</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></div></div>
+</div>
+<form class="form reveal" id="cform">
+<h3 class="serif" style="margin:0;font-size:28px">Напишите нам</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px"><label class="field">Имя<input name="name" required autocomplete="name"></label><label class="field">Телефон<input name="phone" type="tel" autocomplete="tel"></label></div>
+<label class="field">Тема<select name="topic"><option>Вопрос о заказе</option><option>Подбор размера</option><option>Возврат и обмен</option><option>Сотрудничество</option></select></label>
+<label class="field">Сообщение<textarea name="msg" rows="5" required></textarea></label>
+<button class="btn btn-d" type="submit" style="min-height:56px">Отправить в WhatsApp</button>
+<small style="color:var(--muted);text-align:center">Сообщение откроется в WhatsApp — останется нажать «Отправить».</small>
+</form>
+</div></section>
+
+<section class="wrap sec" id="faq" style="max-width:960px">
+<h2 class="serif reveal" style="margin:0 0 24px;font-size:40px">Частые вопросы</h2>
+<div class="faq" id="faqList"></div>
+</section>
+</main>
+<div id="site-footer"></div>
+
+<script src="js/app.js"></script>
+<script>
+renderChrome('about');
+const tel = SITE.phone.replace(/[^+\d]/g, '');
+document.getElementById('info').innerHTML = `
+<div><dt>Шоурум</dt><dd>${esc(SITE.address)}<br>${esc(SITE.hours)}</dd></div>
+<div><dt>Телефон</dt><dd><a href="tel:${tel}">${esc(SITE.phone)}</a></dd></div>
+<div><dt>E-mail</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
+<div><dt>WhatsApp</dt><dd><a href="https://wa.me/${SITE.whatsapp}" target="_blank" rel="noopener">Написать в WhatsApp</a></dd></div>`;
+document.getElementById('waLink').href = 'https://wa.me/' + SITE.whatsapp;
+const FAQ = [
+  ['Как выбрать размер?', 'На странице каждого товара есть таблица размеров в сантиметрах. Если сомневаетесь — напишите нам в WhatsApp, поможем подобрать размер по вашим меркам.'],
+  ['Сколько стоит и сколько идёт доставка?', `По Москве и Санкт-Петербургу — 1–2 дня, по России — 2–5 дней. Доставка бесплатна от ${rub(SITE.freeShipping)}, иначе — ${rub(SITE.shippingPrice)}.`],
+  ['Как оформить заказ?', 'Добавьте вещи в корзину, заполните имя, телефон и адрес и нажмите «Оформить заказ в WhatsApp». Заказ придёт нам, и мы подтвердим его в течение часа в рабочее время.'],
+  ['Можно ли примерить перед оплатой?', 'Да. Курьер подождёт, пока вы примеряете вещи, — оплачиваете только то, что подошло.'],
+  ['Как вернуть товар?', `Верните вещь в течение ${SITE.returnDays} дней в оригинальной упаковке с бирками. Напишите нам — расскажем, как это сделать.`],
+];
+document.getElementById('faqList').innerHTML = FAQ.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+document.getElementById('cform').addEventListener('submit', e => {
+  e.preventDefault(); const f = new FormData(e.target);
+  const msg = `Здравствуйте! ${f.get('topic')}\n\n${f.get('msg')}\n\nИмя: ${f.get('name')}${f.get('phone') ? '\nТелефон: ' + f.get('phone') : ''}`;
+  window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  e.target.innerHTML = `<h3 class="serif" style="margin:0;font-size:30px">Спасибо, ${esc(f.get('name'))}!</h3><p style="margin:0;color:var(--muted);line-height:1.7">Сообщение открыто в WhatsApp — нажмите «Отправить», и мы ответим в течение часа в рабочее время.</p>`;
+});
+</script>
+</body>
+</html>
